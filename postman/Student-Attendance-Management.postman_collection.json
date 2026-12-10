@@ -1,0 +1,248 @@
+
+{
+  "info": {
+    "name": "Student Attendance Management System",
+    "description": "Postman collection for testing Student, Subject and Attendance APIs built with Node.js, Express, TypeScript and MongoDB.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "studentId",
+      "value": "6b198ee101cee415daada24a"
+    },
+    {
+      "key": "subjectId",
+      "value": "6b198ea701cee415daada249"
+    }
+  ],
+  "item": [
+    {
+      "name": "Student APIs",
+      "item": [
+        {
+          "name": "Register Student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Amit Sharma\",\n  \"email\": \"amit@example.com\",\n  \"rollNumber\": \"CSE103\",\n  \"department\": \"CSE\",\n  \"year\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/students"
+          }
+        },
+        {
+          "name": "Get All Students",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/students"
+          }
+        },
+        {
+          "name": "Get Student By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/students/{{studentId}}"
+          }
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"department\": \"Information Technology\",\n  \"year\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/students/{{studentId}}"
+          }
+        },
+        {
+          "name": "Delete Student",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/students/{{studentId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subject APIs",
+      "item": [
+        {
+          "name": "Create Subject",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Database Management Systems\",\n  \"subjectCode\": \"DBMS101\",\n  \"department\": \"CSE\",\n  \"semester\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/subjects"
+          }
+        },
+        {
+          "name": "Get All Subjects",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/subjects"
+          }
+        },
+        {
+          "name": "Get Subject By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/subjects/{{subjectId}}"
+          }
+        },
+        {
+          "name": "Update Subject",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Advanced Database Management Systems\",\n  \"semester\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/subjects/{{subjectId}}"
+          }
+        },
+        {
+          "name": "Delete Subject",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/subjects/{{subjectId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attendance APIs",
+      "item": [
+        {
+          "name": "Mark Attendance - Present",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student\": \"{{studentId}}\",\n  \"subject\": \"{{subjectId}}\",\n  \"date\": \"2026-12-11\",\n  \"status\": \"Present\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/attendance"
+          }
+        },
+        {
+          "name": "Mark Attendance - Absent",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"student\": \"{{studentId}}\",\n  \"subject\": \"{{subjectId}}\",\n  \"date\": \"2026-12-12\",\n  \"status\": \"Absent\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/attendance"
+          }
+        },
+        {
+          "name": "Get Attendance By Student",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/attendance/student/{{studentId}}"
+          }
+        },
+        {
+          "name": "Get Attendance By Subject",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/attendance/subject/{{subjectId}}"
+          }
+        },
+        {
+          "name": "Get Attendance By Date",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/attendance/date?date=2026-12-09"
+          }
+        },
+        {
+          "name": "Calculate Attendance Percentage",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/attendance/percentage/{{studentId}}/{{subjectId}}"
+          }
+        },
+        {
+          "name": "Get Students Below 75 Percent",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/attendance/below-75"
+          }
+        }
+      ]
+    }
+  ]
+}
